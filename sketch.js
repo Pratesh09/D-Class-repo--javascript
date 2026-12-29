@@ -16,7 +16,7 @@ let endScreenStartTime = 0;    // Tracks the total time spent on the End screen
 let score = 0;
 let answeredQuestions = new Set();
 
-// 4-OPTION QUIZ DATA (aligned with Q6-Q10 navigation & button IDs)[cite: 1]
+// 4-OPTION QUIZ DATA (Q6-Q11 aligned with navigation & button IDs)
 const quizData = {
   "Q6": {
     question: "Which company developed the Android operating system?",
@@ -62,9 +62,19 @@ const quizData = {
       { label: "C. Ahmedabad", target: "Correct10", correct: true },
       { label: "D. Bengaluru", target: "Wrong10", correct: false }
     ]
+  },
+  "Q11": {
+    question: "Which Indian woman chess player became the youngest-ever World Cup winner in 2025?",
+    options: [
+      { label: "A. Koneru Humpy", target: "Wrong11", correct: false },
+      { label: "B. Harika Dronavalli", target: "Wrong11", correct: false },
+      { label: "C. Divya Deshmukh", target: "Correct11", correct: true },
+      { label: "D. R. Vaishali", target: "Wrong11", correct: false }
+    ]
   }
 };
 
+const LAST_QUESTION_NUM = 11;
 let activeButtons = [];
 
 function setup() {
@@ -288,15 +298,15 @@ function updateScreenButtons() {
     );
   } else if (currentScreen.startsWith("Correct")) {
     let qNum = parseInt(currentScreen.replace("Correct", ""), 10);
-    let nextScreen = qNum < 10 ? "Q" + (qNum + 1) : "End";
+    let nextScreen = qNum < LAST_QUESTION_NUM ? "Q" + (qNum + 1) : "End";
     let nextButtonId = getNextButtonId(qNum);
 
-    if (currentScreen === "Correct10") {
+    if (qNum === LAST_QUESTION_NUM) {
       activeButtons.push(
         new Button("button18", width / 2 - btnW / 2, height * 0.44, btnW, 50, "Finish", "End", "#10B981")
       );
       activeButtons.push(
-        new Button("button2", width / 2 - btnW / 2, height * 0.44 + 60, btnW, 50, "Back to Q9", "Q9", "#64748B")
+        new Button("button2", width / 2 - btnW / 2, height * 0.44 + 60, btnW, 50, "Back to Q10", "Q10", "#64748B")
       );
     } else {
       activeButtons.push(
@@ -329,7 +339,8 @@ function getButtonIdForQuestionOption(q, idx) {
     "Q7": ["button43", "button45", "button46", "button50"],
     "Q8": ["button47", "button48", "button49", "button52"],
     "Q9": ["button34", "button35", "button36", "button37"],
-    "Q10": ["button3", "button4", "button5", "button6"]
+    "Q10": ["button3", "button4", "button5", "button6"],
+    "Q11": ["button61", "button62", "button63", "button64"]
   };
   return mapping[q] ? mapping[q][idx] : "btn";
 }
@@ -341,14 +352,15 @@ function getRetryButtonId(qNum) {
     "7": "button60",
     "8": "button24",
     "9": "button42",
-    "10": "button51"
+    "10": "button51",
+    "11": "button65"
   };
   return mapping[key] || "btn";
 }
 
 function getNextButtonId(qNum) {
   const num = Number(qNum);
-  const mapping = { 6: "button54", 7: "button55", 8: "button56", 9: "button57" };
+  const mapping = { 6: "button54", 7: "button55", 8: "button56", 9: "button57", 10: "button58" };
   return mapping[num] || "btn";
 }
 
