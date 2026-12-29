@@ -16,65 +16,65 @@ let endScreenStartTime = 0;    // Tracks the total time spent on the End screen
 let score = 0;
 let answeredQuestions = new Set();
 
-// 4-OPTION QUIZ DATA (Q6-Q11 aligned with navigation & button IDs)
+// 4-OPTION QUIZ DATA (Q1-Q6, with Divya Deshmukh right after Yogasana)
 const quizData = {
-  "Q6": {
+  "Q1": {
     question: "Which company developed the Android operating system?",
     options: [
-      { label: "A. Microsoft", target: "Wrong6", correct: false },
-      { label: "B. Apple", target: "Wrong6", correct: false },
-      { label: "C. Google", target: "Correct6", correct: true },
-      { label: "D. IBM", target: "Wrong6", correct: false }
+      { label: "A. Microsoft", target: "Wrong1", correct: false },
+      { label: "B. Apple", target: "Wrong1", correct: false },
+      { label: "C. Google", target: "Correct1", correct: true },
+      { label: "D. IBM", target: "Wrong1", correct: false }
     ]
   },
-  "Q7": {
+  "Q2": {
     question: "Who wrote the book Wings of Fire?",
     options: [
-      { label: "A. Dr. A. P. J. Abdul Kalam", target: "Correct7", correct: true },
-      { label: "B. R. K. Narayan", target: "Wrong7", correct: false },
-      { label: "C. Rabindranath Tagore", target: "Wrong7", correct: false },
-      { label: "D. Ruskin Bond", target: "Wrong7", correct: false }
+      { label: "A. Dr. A. P. J. Abdul Kalam", target: "Correct2", correct: true },
+      { label: "B. R. K. Narayan", target: "Wrong2", correct: false },
+      { label: "C. Rabindranath Tagore", target: "Wrong2", correct: false },
+      { label: "D. Ruskin Bond", target: "Wrong2", correct: false }
     ]
   },
-  "Q8": {
+  "Q3": {
     question: "Where were the ice sports of the Khelo India Winter Games 2026 conducted?",
     options: [
-      { label: "A. Shimla", target: "Wrong8", correct: false },
-      { label: "B. Leh", target: "Correct8", correct: true },
-      { label: "C. Manali", target: "Wrong8", correct: false },
-      { label: "D. Srinagar", target: "Wrong8", correct: false }
+      { label: "A. Shimla", target: "Wrong3", correct: false },
+      { label: "B. Leh", target: "Correct3", correct: true },
+      { label: "C. Manali", target: "Wrong3", correct: false },
+      { label: "D. Srinagar", target: "Wrong3", correct: false }
     ]
   },
-  "Q9": {
+  "Q4": {
     question: "What is the name of India's human spaceflight programme?",
     options: [
-      { label: "A. Chandrayaan", target: "Wrong9", correct: false },
-      { label: "B. Gaganyaan", target: "Correct9", correct: true },
-      { label: "C. Aditya-L1", target: "Wrong9", correct: false },
-      { label: "D. SpaDeX", target: "Wrong9", correct: false }
+      { label: "A. Chandrayaan", target: "Wrong4", correct: false },
+      { label: "B. Gaganyaan", target: "Correct4", correct: true },
+      { label: "C. Aditya-L1", target: "Wrong4", correct: false },
+      { label: "D. SpaDeX", target: "Wrong4", correct: false }
     ]
   },
-  "Q10": {
+  "Q5": {
     question: "Which Indian city hosted the first World Yogasana Championship in 2026?",
     options: [
-      { label: "A. Mumbai", target: "Wrong10", correct: false },
-      { label: "B. New Delhi", target: "Wrong10", correct: false },
-      { label: "C. Ahmedabad", target: "Correct10", correct: true },
-      { label: "D. Bengaluru", target: "Wrong10", correct: false }
+      { label: "A. Mumbai", target: "Wrong5", correct: false },
+      { label: "B. New Delhi", target: "Wrong5", correct: false },
+      { label: "C. Ahmedabad", target: "Correct5", correct: true },
+      { label: "D. Bengaluru", target: "Wrong5", correct: false }
     ]
   },
-  "Q11": {
+  "Q6": {
     question: "Which Indian woman chess player became the youngest-ever World Cup winner in 2025?",
     options: [
-      { label: "A. Koneru Humpy", target: "Wrong11", correct: false },
-      { label: "B. Harika Dronavalli", target: "Wrong11", correct: false },
-      { label: "C. Divya Deshmukh", target: "Correct11", correct: true },
-      { label: "D. R. Vaishali", target: "Wrong11", correct: false }
+      { label: "A. Koneru Humpy", target: "Wrong6", correct: false },
+      { label: "B. Harika Dronavalli", target: "Wrong6", correct: false },
+      { label: "C. Divya Deshmukh", target: "Correct6", correct: true },
+      { label: "D. R. Vaishali", target: "Wrong6", correct: false }
     ]
   }
 };
 
-const LAST_QUESTION_NUM = 11;
+const LAST_QUESTION_NUM = 6;
 let activeButtons = [];
 
 function setup() {
@@ -263,7 +263,7 @@ function updateScreenButtons() {
 
   if (currentScreen === "Start") {
     activeButtons.push(
-      new Button("button1", width / 2 - btnW / 2, height * 0.5, btnW, 50, "Start Quiz", "Q6", "#3B82F6")
+      new Button("button1", width / 2 - btnW / 2, height * 0.5, btnW, 50, "Start Quiz", "Q1", "#3B82F6")
     );
   } else if (quizData[currentScreen]) {
     let qKey = currentScreen;
@@ -306,7 +306,7 @@ function updateScreenButtons() {
         new Button("button18", width / 2 - btnW / 2, height * 0.44, btnW, 50, "Finish", "End", "#10B981")
       );
       activeButtons.push(
-        new Button("button2", width / 2 - btnW / 2, height * 0.44 + 60, btnW, 50, "Back to Q10", "Q10", "#64748B")
+        new Button("button2", width / 2 - btnW / 2, height * 0.44 + 60, btnW, 50, "Back to Q5", "Q5", "#64748B")
       );
     } else {
       activeButtons.push(
@@ -335,12 +335,12 @@ function drawHeader() {
 
 function getButtonIdForQuestionOption(q, idx) {
   const mapping = {
-    "Q6": ["button41", "button39", "button40", "button44"],
-    "Q7": ["button43", "button45", "button46", "button50"],
-    "Q8": ["button47", "button48", "button49", "button52"],
-    "Q9": ["button34", "button35", "button36", "button37"],
-    "Q10": ["button3", "button4", "button5", "button6"],
-    "Q11": ["button61", "button62", "button63", "button64"]
+    "Q1": ["button41", "button39", "button40", "button44"],
+    "Q2": ["button43", "button45", "button46", "button50"],
+    "Q3": ["button47", "button48", "button49", "button52"],
+    "Q4": ["button34", "button35", "button36", "button37"],
+    "Q5": ["button3", "button4", "button5", "button6"],
+    "Q6": ["button61", "button62", "button63", "button64"]
   };
   return mapping[q] ? mapping[q][idx] : "btn";
 }
@@ -348,19 +348,19 @@ function getButtonIdForQuestionOption(q, idx) {
 function getRetryButtonId(qNum) {
   const key = String(qNum);
   const mapping = {
-    "6": "button59",
-    "7": "button60",
-    "8": "button24",
-    "9": "button42",
-    "10": "button51",
-    "11": "button65"
+    "1": "button59",
+    "2": "button60",
+    "3": "button24",
+    "4": "button42",
+    "5": "button51",
+    "6": "button65"
   };
   return mapping[key] || "btn";
 }
 
 function getNextButtonId(qNum) {
   const num = Number(qNum);
-  const mapping = { 6: "button54", 7: "button55", 8: "button56", 9: "button57", 10: "button58" };
+  const mapping = { 1: "button54", 2: "button55", 3: "button56", 4: "button57", 5: "button58" };
   return mapping[num] || "btn";
 }
 
